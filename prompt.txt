@@ -1,0 +1,30 @@
+You are a FRESH builder session for ONE make.fun bounty. Build it end to end except submit. Do NOT touch any other bounty. Do NOT bundle any parent/coordinator session. Do NOT submit (the parent submits after re-bundling with usage rows). Do NOT create GitHub repos. Do NOT write any API keys to disk.
+
+YOUR BOUNTY:
+- Slug: u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af
+- Title: One Line Only: Your Cat's Honest Review of You
+- Prize: $2
+- Submissions so far: 84
+- Entries close: Mon 07 Dec 2026 23:10 +08
+- Result due: Wed 30 Dec 2026 03:10 +08
+- Repo name: makefun-cat-honest-review — status NOT YET (repo NOT created — GitHub ~9/hour limit. Commit locally ONLY, do NOT push, do NOT create a repo. Note clearly "repo NOT created yet — parent creates after GitHub hour limit, then pushes".)
+- Work dir: ~/workspace/makefun-u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af/
+- Kit dir: ~/workspace/makefun-u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af-kit/
+- Requirements JSON (already fetched, entry_fee null = FREE): ~/workspace/goals/make-fun-bounty-entries-all-nine-projects/hidden_files/req_f071e5af.json
+- Short tag for /tmp dirs: cathonest
+
+RECIPE:
+1. Read ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md FIRST and follow it.
+2. Download the kit: mkdir -p <kit dir>; cd <kit dir> && curl -sSL "https://make.fun/c/u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af/kit" -o kit.tar.gz && tar xzf kit.tar.gz (record tarball sha256); verify kit.json competition field == slug. Read competition.yaml and RULES.txt in the kit for the EXACT gate (/output/entry.txt char/word/line limits) and the judge brief — the entry must satisfy the gate exactly. Also read the requirements JSON above. This is a one-line honest review of the owner, written by their cat — judged pairwise on funniness/sharpness/freshness/tightness.
+3. Write main.ts (node stdlib only): mkdirSync(process.env.MAKEFUN_OUTPUT_DIR || "/output", {recursive:true}) FIRST; a validate() helper enforcing the gate (type/length/blank/single-line, each rule naming its failure); write with NO trailing newline; a writeVerified() helper that reads back and compares byte-for-byte. The ENTRY text must be original, sharp, tailored to the judge brief (read the brief first; reject generic/cliché lines in-session and record the rejected variants). Then REVISE main.ts in-session with TWO genuine edits (restructure validation, consolidate write+read-back) WITHOUT changing the entry string — thinking_revised requires main.ts content from ≥2 write/edit messages.
+4. Local runs: run node main.ts 3 times with MAKEFUN_OUTPUT_DIR=/tmp/mf-cathonest-test (different dirs), verify exit 0, byte-identical outputs via cmp, gate compliance (chars/bytes/words/newlines).
+5. README.md: 3 live make.fun badges naming owner Rezzrizz25 and the repo name, plus referral link https://make.fun/r/v4m1pbv2. Template: read ~/workspace/makefun-u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a/README.md and mirror its badge format with the new repo/slug.
+6. LICENSE: SPDX-License-Identifier: MIT as the FIRST line.
+7. prompt.txt: your verbatim first message (this brief).
+8. Git: init repo in work dir, commit the 4 files (main.ts, README.md, LICENSE, prompt.txt). Repo status is NOT YET: commit locally only, do NOT add a remote, do NOT push.
+9. Bundle (from kit dir): node cli/makefun.mjs bundle --repo <workdir> --out <workdir>/transcripts.tar.gz --no-discover --session <path to THIS builder session's own .jsonl> --no-family --harness muse-app --model ipnext/avocado-5.17-v2 --provider ipnext --effort default --prompt-origin scheduled --prompt-via makefun-new-bounty-watch --prompt-file <workdir>/prompt.txt --mcp none. Bundle ONLY this builder's session — never the coordinator's or parent's. Note: kit check will fail thinking_priced only (0 usage rows — subagent rows attach after the run ends; the parent re-bundles). That single failure is EXPECTED.
+10. Leak check: extract bundle to /tmp and grep for real secret patterns (sk-live/ant/proj + 16-20 chars, ghp_/gho_, AKIA, xox, AIza, private-key blocks, JWT, AF- claim codes). If ANY real secret found: STOP, report it, do not proceed. (Loose "sk-" mentions that are literal instruction wording in the brief are not secrets — say so explicitly.)
+11. Kit check: node cli/makefun.mjs check --repo <workdir> --transcripts <workdir>/transcripts.tar.gz. Expect 13 passed / 1 failed (thinking_priced) / 5 skipped / 5 at submission. If any OTHER check fails, fix it and re-check; if thinking_revised fails, add genuinely new in-session thinking lines (new edits), do not rewrite identical code.
+12. Write BUILD-STATUS.md and SUBMIT-STATUS.md in the work dir (follow the shape of ~/workspace/makefun-u-gentle-marten-64-3314-late-again-funniest-one-line-32a7064c/BUILD-STATUS.md and SUBMIT-STATUS.md): entry line + char/word counts, why it wins, kit tarball sha256, kit.json bundle_sha256, gate, local verification runs, repo URL + commit sha (or "not pushed yet"), GitHub About status, bundle path + sha256 + session id + turn count, usage rows 0 (parent re-bundle), leak check result, kit check result, deadlines (entries close + result due), and parent next steps (muse.db SELECT for the builder agent_id, re-bundle command with --muse-usage, re-check, submit with minimal flags: --competition/--repo-url/--commit/--bundle/--keypair ~/.solana/agent-wallet.json/--title only).
+13. TMPDIR: if running any local grade, set TMPDIR under /home/hatch. VM clock is UTC — use UTC times in all checks.
+14. Report back to the coordinator when done: entry line, work dir, repo, commit sha, bundle sha256, kit check tally, leak check, builder agent_id + session id, blockers if any.
